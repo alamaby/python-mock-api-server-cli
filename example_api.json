@@ -1,0 +1,74 @@
+{
+  "endpoints": [
+    {
+      "path": "/users",
+      "method": "GET",
+      "response": {
+        "data": [
+          {
+            "id": 1,
+            "name": "John Doe",
+            "email": "john@example.com"
+          },
+          {
+            "id": 2,
+            "name": "Jane Smith",
+            "email": "jane@example.com"
+          }
+        ]
+      },
+      "status_code": 200,
+      "delay": 0.5
+    },
+    {
+      "path": "/users",
+      "method": "POST",
+      "response": {
+        "message": "User created successfully",
+        "user_id": 123
+      },
+      "status_code": 201,
+      "delay": 1
+    },
+    {
+      "path": "/users/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "John Doe",
+        "email": "john@example.com"
+      },
+      "status_code": 200,
+      "delay": 0.2
+    },
+    {
+      "path": "/products",
+      "method": "GET",
+      "response": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Laptop",
+            "price": 1200
+          },
+          {
+            "id": 2,
+            "name": "Mouse",
+            "price": 25
+          }
+        ]
+      },
+      "status_code": 200,
+      "delay": 0
+    },
+    {
+      "path": "/error-test",
+      "method": "GET",
+      "response": {
+        "error": "Something went wrong"
+      },
+      "status_code": 500,
+      "delay": 0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+endpoints:
+  - path: "/books"
+    method: "GET"
+    response:
+      data:
+        - id: 1
+          title: "Python Programming"
+          author: "John Smith"
+        - id: 2
+          title: "Web Development"
+          author: "Jane Doe"
+    status_code: 200
+    delay: 0.3
+
+  - path: "/books"
+    method: "POST"
+    response:
+      message: "Book added successfully"
+      book_id: 456
+    status_code: 201
+    delay: 0.8
+
+  - path: "/books/{id}"
+    method: "GET"
+    response:
+      id: 1
+      title: "Python Programming"
+      author: "John Smith"
+    status_code: 200
+    delay: 0.2
+
+  - path: "/not-found"
+    method: "GET"
+    response:
+      error: "Resource not found"
+    status_code: 404
+    delay: 0
+
+  - path: "/slow-endpoint"
+    method: "GET"
+    response:
+      message: "This took a while to load"
+    status_code: 200
+    delay: 2
