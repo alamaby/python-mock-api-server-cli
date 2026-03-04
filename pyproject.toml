@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "mock-api-server-cli"
+version = "2.0.0"
+description = "CLI tool for creating a mock API server from JSON/YAML definition files"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Qwen Assistant", email = "qwen@example.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.34.0,<1.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.scripts]
+mock-server = "mock_server:main"
+
+[project.urls]
+Homepage = "https://github.com/example/mock-api-server-cli"
+Repository = "https://github.com/example/mock-api-server-cli"
+Issues = "https://github.com/example/mock-api-server-cli/issues"

@@ -7,15 +7,27 @@ A tool for reading JSON/YAML files containing API endpoint definitions and runni
 - Supports GET, POST, PUT, DELETE, and PATCH methods
 - Customizable HTTP status codes
 - Delay simulation to mimic real API response times
-- Support for JSON and YAML formats
+- Support for JSON and YAML definition formats
+- CORS support for frontend development
+- Auto-reload when definition files change
 - Simple CLI interface
+
+## Requirements
+
+- Python 3.10+
 
 ## Installation
 
-Make sure you have Python 3.7+ installed on your system. Then install the dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Or install as a package (with dev dependencies):
+
+```bash
+pip install -e ".[dev]"
 ```
 
 ## Usage
@@ -28,15 +40,30 @@ python mock_server.py <definition_file> [options]
 
 ### Options
 
-- `--port` or `-p`: Server port (default: 8000)
-- `--host` or `-H`: Server host (default: 127.0.0.1)
+| Option | Short | Default | Description |
+|---|---|---|---|
+| `--port` | `-p` | `8000` | Server port |
+| `--host` | `-H` | `127.0.0.1` | Server host |
+| `--cors` | | disabled | Enable CORS for all origins |
+| `--reload` | | disabled | Auto-reload when definition file changes |
 
-Examples:
+### Examples
 
 ```bash
+# Basic usage
 python mock_server.py example_api.json
+
+# Custom port with YAML definition
 python mock_server.py example_api.yaml --port 3000
-python mock_server.py example_api.json --host 0.0.0.0 --port 5000
+
+# Enable CORS for frontend development
+python mock_server.py example_api.json --cors
+
+# Enable auto-reload during development
+python mock_server.py example_api.json --reload
+
+# Bind to all interfaces with CORS and auto-reload
+python mock_server.py example_api.json --host 0.0.0.0 --port 5000 --cors --reload
 ```
 
 ## API Definition Format
@@ -61,22 +88,24 @@ API definition files can be in JSON or YAML format. Basic structure:
 
 ### Endpoint Properties
 
-- `path`: Endpoint path (e.g., `/users`, `/users/{id}`)
-- `method`: HTTP method (`GET`, `POST`, `PUT`, `DELETE`, `PATCH`)
-- `response`: Response data to be returned
-- `status_code`: HTTP status code (default: 200)
-- `delay`: Delay time in seconds before returning the response (default: 0)
+| Property | Required | Default | Description |
+|---|---|---|---|
+| `path` | Yes | - | Endpoint path (e.g., `/users`, `/users/{id}`) |
+| `method` | Yes | - | HTTP method (`GET`, `POST`, `PUT`, `DELETE`, `PATCH`) |
+| `response` | No | `{}` | Response data to be returned |
+| `status_code` | No | `200` | HTTP status code |
+| `delay` | No | `0` | Delay time in seconds before returning the response |
 
 ## Examples
 
-See the `example_api.json` and `example_api.yaml` files for example API definitions that can be used.
+See `example_api.json` and `example_api.yaml` for example API definitions.
 
 ## Testing
 
-This project is equipped with comprehensive unit tests to ensure all functions are working properly:
+This project includes comprehensive unit tests:
 
 ```bash
-pip install pytest httpx
+pip install -e ".[dev]"
 python -m pytest test_mock_server.py -v
 ```
 
